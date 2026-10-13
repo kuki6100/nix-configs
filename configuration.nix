@@ -6,8 +6,9 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
+    [
       ./hardware-configuration.nix
+      ./pkgs.nix
     ];
 
   # Bootloader.
@@ -17,7 +18,7 @@
   boot.loader.grub.device = "nodev";
   boot.loader.grub.useOSProber = true;
   boot.loader.grub.efiSupport = true;
-  boot.loader.grub.theme = "/boot/grub/themes/solona/theme.txt";
+  #boot.loader.grub.theme = "/boot/grub/themes/solona/theme.txt";
   boot.loader.grub.splashImage = "/home/kuki/Pictures/Pride-Unity-flag-no-Ally.jpg";
   boot.loader.grub.gfxmodeBios = "3840x2160";
   boot.loader.grub.gfxmodeEfi = "3840x2160";
@@ -64,10 +65,10 @@
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
-
+  systemd.services.display-manager.enable = false;
   # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = false;
+  services.desktopManager.gnome.enable = false;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -107,48 +108,12 @@
     ];
   };
   users.defaultUserShell = pkgs.zsh;
-
-  # Install firefox.
+  
   programs.firefox.enable = true;
-
   programs.mango.enable = true;
-
   programs.zsh.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-  	vim
-  	wget
-	pkgs.fastfetch
-	pkgs.ghostty
-	pkgs.swaybg
-	pkgs.hyprlock
-	pkgs.waybar
-	pkgs.swaynotificationcenter
-	pkgs.swayosd
-	pkgs.wmenu
-	pkgs.git
-	pkgs.wlr-randr
-	pkgs.wlogout
-	pkgs.bluetui
-	pkgs.nwg-look
-	pkgs.ranger
-	pkgs.cliphist
-	pkgs.python3
-	pkgs.refind
-	pkgs.lynx
-	pkgs.efibootmgr
-	pkgs.sbsigntool
-	pkgs.grub2
-	pkgs.imagemagick
-	pkgs.dialog
-	pkgs.starship
-	pkgs.mpv
-	pkgs.vscodium
-  ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -163,7 +128,7 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
